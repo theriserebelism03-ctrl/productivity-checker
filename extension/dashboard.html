@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Analytics Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1>📊 Productivity Analytics Dashboard</h1>
+                <p class="header-subtitle">Track your time, boost your productivity</p>
+            </div>
+            <div class="header-controls">
+                <button id="refresh-btn" class="btn btn-icon" title="Refresh data">🔄</button>
+                <button id="close-btn" class="btn btn-icon" title="Close dashboard">✕</button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+            <!-- Loading & Error Messages -->
+            <div id="loading-message" class="alert alert-info" style="display: none;">
+                ⏳ Loading analytics data...
+            </div>
+            <div id="error-message" class="alert alert-error" style="display: none;">
+                ❌ Unable to load analytics
+            </div>
+
+            <!-- Summary Cards -->
+            <section class="summary-section">
+                <h2>📈 Today's Overview</h2>
+                <div class="summary-cards">
+                    <div class="card card-primary">
+                        <div class="card-icon">📊</div>
+                        <h3>Productivity Score</h3>
+                        <div class="card-value score-display" id="dashboard-score">-</div>
+                        <p class="card-subtitle">0-100 scale</p>
+                    </div>
+
+                    <div class="card card-success">
+                        <div class="card-icon">⏱️</div>
+                        <h3>Total Time</h3>
+                        <div class="card-value" id="dashboard-total-time">-</div>
+                        <p class="card-subtitle">Hours tracked</p>
+                    </div>
+
+                    <div class="card card-green">
+                        <div class="card-icon">✅</div>
+                        <h3>Productive Time</h3>
+                        <div class="card-value productive" id="dashboard-productive">-</div>
+                        <p class="card-subtitle">Work focused</p>
+                    </div>
+
+                    <div class="card card-red">
+                        <div class="card-icon">❌</div>
+                        <h3>Unproductive Time</h3>
+                        <div class="card-value unproductive" id="dashboard-unproductive">-</div>
+                        <p class="card-subtitle">Distraction time</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Metrics Row -->
+            <section class="metrics-section">
+                <div class="metric-box">
+                    <h3>🌟 Most Visited Site</h3>
+                    <div class="metric-content" id="most-visited-site">
+                        <p class="loading">-</p>
+                    </div>
+                </div>
+                <div class="metric-box">
+                    <h3>🌐 Total Sites Tracked</h3>
+                    <div class="metric-content">
+                        <p class="metric-large" id="total-sites-tracked">0</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Container -->
+            <section class="charts-section">
+                <h2>📊 Analytics Charts</h2>
+                <div class="charts-grid">
+                    <!-- Pie Chart - Category Breakdown -->
+                    <div class="chart-card">
+                        <h3>⏰ Time Distribution by Category</h3>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <div class="legend-item">
+                                <span class="legend-color productive"></span>
+                                <span>Productive</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color unproductive"></span>
+                                <span>Unproductive</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color neutral"></span>
+                                <span>Neutral</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart - Top Sites -->
+                    <div class="chart-card">
+                        <h3>🏆 Top 5 Most Visited Sites</h3>
+                        <div class="chart-container">
+                            <canvas id="topSitesChart"></canvas>
+                        </div>
+                        <p class="chart-subtitle">Time spent in minutes</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Top Sites Table -->
+            <section class="table-section">
+                <h2>📋 Top Sites</h2>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th class="rank-col">Rank</th>
+                                <th class="domain-col">Domain</th>
+                                <th class="time-col">Time Spent</th>
+                                <th class="sessions-col">Sessions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="top-sites-tbody">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    📊 No data yet. Start tracking your browsing!
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Additional Metrics -->
+            <section class="additional-metrics">
+                <h2>📈 Additional Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Neutral Time</h3>
+                        <div class="metric-value" id="dashboard-neutral">-</div>
+                        <p class="metric-desc">Neither productive nor unproductive</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Focus Ratio</h3>
+                        <div class="metric-value" id="focus-ratio">-</div>
+                        <p class="metric-desc">Productive vs Total time</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Last Updated</h3>
+                        <div class="metric-value" id="last-updated">just now</div>
+                        <p class="metric-desc">Real-time updates every 30s</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="dashboard-footer">
+                <p>💡 Tip: Open the extension popup to see today's quick stats</p>
+                <p>🔐 Your data is stored locally and never leaves your computer</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="popup-container">
+        <div class="header">
+            <h1>📊 Productivity Tracker</h1>
+            <p id="date-display" class="date-display"></p>
+        </div>
+
+        <!-- Productivity Score -->
+        <div class="score-section">
+            <div class="score-circle">
+                <div class="score-number" id="productivity-score">-</div>
+                <div class="score-label">Score</div>
+            </div>
+            <div class="score-metrics">
+                <div class="metric">
+                    <span class="metric-label">Productive:</span>
+                    <span class="metric-value productive" id="productive-time">0h</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Unproductive:</span>
+                    <span class="metric-value unproductive" id="unproductive-time">0h</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Total Time:</span>
+                    <span class="metric-value" id="total-time">0h</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert Section -->
+        <div id="alert-section" class="alert-section hidden">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-message" id="alert-message"></div>
+        </div>
+
+        <!-- Most Visited -->
+        <div class="most-visited-section">
+            <h3>🔝 Most Visited</h3>
+            <div class="most-visited-item">
+                <span class="site-name" id="most-visited-site">-</span>
+                <span class="site-time" id="most-visited-time">0m</span>
+            </div>
+        </div>
+
+        <!-- Top Sites List -->
+        <div class="top-sites-section">
+            <h3>🌐 Top Sites Today</h3>
+            <div id="sites-list" class="sites-list">
+                <div class="loading">Loading sites...</div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="dashboard-btn" class="btn btn-primary">📈 Dashboard</button>
+            <button id="reset-btn" class="btn btn-secondary">🔄 Reset Today</button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Last sync: <span id="last-sync">Just now</span></p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
